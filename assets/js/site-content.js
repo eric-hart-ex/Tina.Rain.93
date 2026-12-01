@@ -26,56 +26,49 @@
   }
 
   function renderHeader(data) {
-    var profile = data.profile || {};
-    var contact = data.contact || {};
+    var profile = data.profile || {}, contact = data.contact || {};
     var name = document.querySelector(".header__base-info h4");
     var status = document.querySelector(".header__base-info .status");
     var avatar = document.querySelector(".header__photo-img");
-
-    if (name) name.textContent = profile.displayName || "";
+    if (name) name.textContent = profile.displayName || "徐冉";
     if (status) status.textContent = profile.tagline || "";
     if (avatar) {
-      avatar.src = safeUrl(profile.avatar || "", ["http:", "https:"]);
-      avatar.alt = profile.displayName || "个人头像";
+      avatar.src = safeUrl(profile.avatar || "assets/img/raina-avatar-placeholder.svg", ["http:", "https:"]);
+      avatar.alt = "徐冉头像（待上传）";
     }
-
     var social = document.querySelector(".header__social");
     if (social) {
       social.replaceChildren();
-      [
-        { label: "GitHub", url: contact.githubUrl },
-        { label: "LinkedIn", url: contact.linkedinUrl }
-      ].forEach(function (item) {
+      [{label: "LinkedIn", url: contact.linkedinUrl}].forEach(function (item) {
         if (!item.url) return;
-        var li = element("li");
-        var link = element("a", "", item.label);
+        var li = element("li"), link = element("a", "", item.label);
         link.href = safeUrl(item.url, ["http:", "https:"]);
-        link.setAttribute("aria-label", item.label + "个人主页");
         li.appendChild(link);
         social.appendChild(li);
       });
     }
-
-    var contactGroups = document.querySelectorAll(".header__contact");
-    if (contactGroups[0]) {
-      var primaryItems = contactGroups[0].querySelectorAll("li");
-      setLink(primaryItems[0] && primaryItems[0].querySelector("a"), contact.email || "", "mailto:" + (contact.email || ""));
-      setLink(primaryItems[1] && primaryItems[1].querySelector("a"), contact.phoneWechat || "", "tel:" + (contact.phoneDial || ""));
+    var groups = document.querySelectorAll(".header__contact");
+    if (groups[0]) {
+      groups[0].replaceChildren();
+      [{label:"邮箱", val:contact.email, href:contact.email ? "mailto:" + contact.email : ""},
+       {label:"电话 / 微信", val:contact.phoneWechat, href:contact.phoneDial ? "tel:" + contact.phoneDial : ""}].forEach(function (item) {
+         if (!item.val) return;
+         var li=element("li"), link=element("a","",item.val);
+         link.href=item.href || "#";
+         li.appendChild(element("span","overhead",item.label));
+         li.appendChild(link);
+         groups[0].appendChild(li);
+       });
     }
-    if (contactGroups[1]) {
-      var details = contactGroups[1].querySelectorAll("li");
-      if (details[0]) {
-        details[0].replaceChildren(element("span", "overhead", "出生年月"), document.createTextNode(profile.birth || ""));
-      }
-      if (details[1]) {
-        var githubLabel = contact.githubLabel || "GitHub";
-        var github = element("a", "", githubLabel);
-        github.href = safeUrl(contact.githubUrl || "", ["http:", "https:"]);
-        details[1].replaceChildren(element("span", "overhead", "GitHub"), github);
-      }
-      if (details[2]) {
-        details[2].replaceChildren(element("span", "overhead", "居住地址"), document.createTextNode(profile.location || ""));
-      }
+    if (groups[1]) {
+      groups[1].replaceChildren();
+      [{label:"出生年月", val:profile.birth},{label:"居住地址",val:profile.location}].forEach(function (item) {
+        if (!item.val) return;
+        var li=element("li");
+        li.appendChild(element("span","overhead",item.label));
+        li.appendChild(document.createTextNode(item.val));
+        groups[1].appendChild(li);
+      });
     }
   }
 
