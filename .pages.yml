@@ -122,25 +122,26 @@ content:
             type: text
             required: true
       - name: skills
-        label: 专业技能
+        label: 专业技能 · 单卡片综合展示
+        description: 仅维护一张综合技能卡片。网站会将技能说明中的五个能力方向自动分段，并加粗冒号前的分类名称。
         type: object
         list:
           min: 1
+          max: 1
           collapsible:
-            collapsed: true
+            collapsed: false
             summary: "{title}"
         fields:
           - name: title
-            label: 技能名称
+            label: 卡片名称（固定为：专业技能与数字化能力）
             type: string
             required: true
+            description: 保持“专业技能与数字化能力”，前台自动识别为单卡片并展示五个小分类。
           - name: description
-            label: 技能说明
+            label: 五个能力方向 · 分段填写
             type: text
             required: true
-      - name: skillFocus
-        label: 持续提升方向
-        type: text
+            description: 每个能力方向独立一段，使用“分类名称：具体能力”的格式，段落之间空一行。推荐五类：B2B数字营销与网站运营、AI工具与自动化应用、海外社媒与内容营销、视觉设计与视频制作、业务开发与数字化管理。
 
   - name: blog-posts
     label: 技术博客 · 文章管理
