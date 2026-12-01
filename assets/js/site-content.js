@@ -91,7 +91,7 @@
       // CMS text fields preserve newlines. Render them as separate paragraphs
       // rather than putting the entire resume into one whitespace-collapsed <p>.
       var content = element("div", isExperience ? "cms-timeline-copy cms-experience-copy" : "cms-timeline-copy");
-      var parts = String(item.description || "").split(/\\n\\s*\\n|\\n/g).map(function (part) {
+      var parts = String(item.description || "").split(/\n\s*\n|\n/g).map(function (part) {
         return part.trim();
       }).filter(Boolean);
 
@@ -99,7 +99,7 @@
         var paragraph = element("p", "timeline__description cms-timeline-paragraph");
         // All text is inserted as text nodes to avoid HTML injection.
         var matched = isExperience && index > 0
-          ? part.match(/^([^：:]{2,22})[：:]\\s*(.+)$/)
+          ? part.match(/^([^：:]{2,22})[：:]\s*(.+)$/)
           : null;
         if (matched) {
           paragraph.classList.add("cms-experience-point");
