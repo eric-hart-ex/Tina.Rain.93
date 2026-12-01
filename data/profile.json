@@ -50,29 +50,9 @@
   ],
   "skills": [
     {
-      "title": "企业网站与Google SEO",
-      "description": "企业官网维护、内容更新、Google Search Console、索引排查、站点地图、页面SEO诊断及Shopify内容运营。"
-    },
-    {
-      "title": "B2B内容营销与品牌传播",
-      "description": "制造业产品推广、行业技术文章、企业新闻、展会物料、品牌画册及海外市场宣传内容。"
-    },
-    {
-      "title": "国内外社交媒体运营",
-      "description": "TikTok达人开发、KOL商务合作、视频素材管理，抖音、快手、小红书内容创作与运营。"
-    },
-    {
-      "title": "视觉设计与视频制作",
-      "description": "Photoshop、Illustrator、Premiere、After Effects、剪映及Audition；具备网页UI设计基础。"
-    },
-    {
-      "title": "AI辅助内容与运营流程",
-      "description": "ChatGPT、Codex、ComfyUI，已实践AI辅助内容生产、网站代码修改、SEO问题整理与流程优化；复杂自动化仍在持续学习。"
-    },
-    {
-      "title": "网页与数字化工具",
-      "description": "计算机科学与技术专业背景，HTML、CSS、JavaScript基础，Github Pages部署与静态网页维护。"
+      "title": "专业技能与数字化能力",
+      "description": "B2B数字营销与网站运营：具备制造业企业官网运营、Shopify独立站建设及内容维护经验，熟悉Google Search Console数据分析、网页索引排查、关键词研究、页面SEO优化及网站内容规划，并持续探索GEO与AI搜索内容优化。\n\nAI工具与自动化应用：能够使用ChatGPT、Codex、DeepSeek等AI工具辅助资料分析、专业内容创作、网页代码调整及工作流程优化；具备GitHub Pages、Pages CMS、JSON内容管理及HTML、CSS、JavaScript基础应用经验。\n\n海外社媒与内容营销：具备TikTok海外KOL开发、商务沟通及内容合作经验，了解LinkedIn、Facebook、YouTube等海外平台，能够结合制造业产品特点开展技术文章、品牌内容及短视频策划。\n\n视觉设计与视频制作：能够使用Photoshop、Illustrator、Premiere Pro、After Effects、剪映及Audition，完成产品图片处理、品牌画册、展会物料、宣传视频及多平台视觉素材制作。\n\n业务开发与数字化管理：具备自主创业、客户开发、销售转化、团队协调及业务管理经验；接触钉钉宜搭低代码系统，能够结合实际业务需求开展产品数据整理、表单配置和报价流程数字化实践。"
     }
   ],
-  "skillFocus": "持续提升方向：技术SEO、GA4与网站转化分析、AI自动化应用。"
+  "skillFocus": ""
 }
