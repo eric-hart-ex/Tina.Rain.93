@@ -2,12 +2,12 @@ media:
   - name: images
     label: 图片素材
     input: assets/img
-    output: /assets/img
+    output: /Tina.Rain.93/assets/img
     categories: [image]
   - name: videos
     label: 视频素材（建议5–10秒）
     input: assets/video
-    output: /assets/video
+    output: /Tina.Rain.93/assets/video
     categories: [video]
     extensions: [mp4, webm]
 
@@ -204,7 +204,7 @@ content:
       - name: body
         label: 正文 · 富文本编辑器（可插入图片、标题、链接、列表、加粗等）
         type: rich-text
-        description: 想用传统Word式工具栏，可打开 https://eric-hart-ex.github.io/article-editor.html 编辑，然后复制HTML粘贴到本字段的Source模式，最后在本页保存。
+        description: 想用传统Word式工具栏，可打开 https://eric-hart-ex.github.io/Tina.Rain.93/article-editor.html 编辑，然后复制HTML粘贴到本字段的Source模式，最后在本页保存。
         required: true
         options:
           format: html
