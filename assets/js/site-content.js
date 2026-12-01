@@ -140,12 +140,26 @@
     if (!skills || !Array.isArray(data.skills)) return;
     skills.replaceChildren();
     data.skills.forEach(function (skill) {
-      var item = element("div", "mb-3");
-      item.appendChild(element("h3", "title title--h4", skill.title || ""));
-      item.appendChild(element("p", "", skill.description || ""));
+      var isUnified = skill.title === "专业技能与数字化能力";
+      var item = element("div", isUnified ? "cms-skills-unified" : "mb-3");
+      if (!isUnified) item.appendChild(element("h3", "title title--h4", skill.title || ""));
+      var paragraphs = String(skill.description || "").split(/\n\s*\n|\n/g).map(function (part) {
+        return part.trim();
+      }).filter(Boolean);
+      paragraphs.forEach(function (paragraph) {
+        var line = element("p", isUnified ? "cms-skill-line" : "cms-skill-paragraph");
+        var label = isUnified ? paragraph.match(/^([^：:]{2,22})[：:]\s*(.*)$/) : null;
+        if (label) {
+          line.appendChild(element("strong", "cms-skill-label", label[1] + "："));
+          line.appendChild(document.createTextNode(label[2]));
+        } else {
+          line.textContent = paragraph;
+        }
+        item.appendChild(line);
+      });
       skills.appendChild(item);
     });
-    if (data.skillFocus) skills.appendChild(element("p", "", data.skillFocus));
+    if (data.skillFocus) skills.appendChild(element("p", "cms-skill-focus", data.skillFocus));
   }
 
   function loadContent() {
