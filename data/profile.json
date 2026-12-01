@@ -1,13 +1,13 @@
 {
   "profile": {
     "displayName": "Eric Hart | 侯尧",
-    "tagline": "B2B数字营销 | 陶瓷卫浴行业 | SEO与AI驱动内容 | 社媒运营",
-    "avatar": "assets/img/main-photo.svg",
+    "tagline": "B2B数字营销 | Google SEO/GEO | AI辅助运营 | 视觉内容制作",
+    "avatar": "/assets/img/main-photo.svg",
     "birth": "1995.04",
     "location": "北京 昌平",
     "summary": [
-      "专注B2B制造业数字营销与外贸运营，拥有企业官网维护、SEO内容优化、海外社媒、视频制作和品牌宣传经验。工作经历覆盖陶瓷卫浴、制造业出海、TikTok达人营销及教育行业新媒体运营。",
-      "结合计算机专业基础与内容运营经验，持续实践Google Search Console数据分析、网站索引与SEO问题排查，并使用ChatGPT、Codex等AI工具辅助内容规划、资料分析和工作流程优化。"
+      "专注B2B制造业数字营销与外贸运营，具备企业官网建设与维护、Google SEO优化、海外社交媒体运营及品牌视觉内容制作经验。职业经历覆盖陶瓷卫浴、制造业出海、Shopify独立站运营与TikTok海外达人营销，能够结合产品特点、海外客户需求及营销目标，开展网站内容建设、产品推广、技术文章策划与视觉传播工作。",
+      "具备计算机科学与技术专业基础，持续实践Google Search Console数据分析、网站索引诊断、SEO与GEO内容策略，并探索ChatGPT、Codex等AI工具在专业内容生产、网页代码调整和工作流程优化中的应用。重视业务理解、数据验证与实际交付，致力于将AI技术、数字营销和视觉设计相结合，提升B2B企业数字化运营效率。"
     ]
   },
   "contact": {
@@ -22,8 +22,8 @@
   "education": [
     {
       "title": "河南理工大学万方科技学院 · 计算机科学与技术（本科）",
-      "period": "2015.09 — 2019.06",
-      "description": "学习网页制作、HTML、JavaScript、计算机网络及数据库基础；接触UI设计、Photoshop、Illustrator、Premiere与After Effects等内容创作工具。"
+      "period": "2015.09 — 2019.07",
+      "description": "计算机科学与技术专业，本科学习期间接触网页开发、HTML、JavaScript、计算机网络及数据库等基础知识，建立了对网站结构、信息管理和互联网技术的基本认识。\n\n同时学习网页制作与视觉设计相关内容，接触Photoshop、Illustrator、Premiere、After Effects等创作工具。\n\n计算机专业背景为后续从事企业官网运营、Google SEO、数字内容制作及AI辅助技术应用提供了基础，也使我能够在实际工作中结合业务需求理解和运用数字化工具。"
     }
   ],
   "experience": [
