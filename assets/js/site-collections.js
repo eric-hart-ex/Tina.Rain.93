@@ -1,4 +1,4 @@
-/* Eric Hart CMS: portfolio and blog frontend; Pages CMS remains the sole editing backend. */
+/* Raina Xu CMS: portfolio and blog frontend; Pages CMS remains the sole editing backend. */
 (function () {
   "use strict";
   var page = document.body.getAttribute("data-cms-page");
@@ -237,7 +237,7 @@
       var post = published(items).find(function (p) { return p.slug === id; });
       if (!post) { empty(root, "文章不存在或尚未发布。"); return; }
       root.replaceChildren();
-      document.title = (post.seoTitle || post.title || "技术文章") + " | Eric Hart 侯尧";
+      document.title = (post.seoTitle || post.title || "技术文章") + " | 徐冉 Raina Xu";
       setMeta("name", "description", post.seoDescription || post.excerpt || "");
       setMeta("property", "og:title", post.seoTitle || post.title || "");
       setMeta("property", "og:description", post.seoDescription || post.excerpt || "");
