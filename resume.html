@@ -39,6 +39,42 @@
 	<link rel="stylesheet" type="text/css" href="assets/styles/style.css"/>
     <link rel="stylesheet" type="text/css" href="assets/demo/style-demo.css"/>
     <link rel="stylesheet" type="text/css" href="assets/styles/style-dark.css" />
+    <style>
+      /* Timeline descriptions are entered as plain text in Pages CMS. */
+      [data-cms-experience] .cms-timeline-copy { margin-top: 12px; }
+      [data-cms-experience] .cms-timeline-paragraph {
+        margin: 0 0 12px;
+        line-height: 1.85;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      [data-cms-experience] .cms-experience-intro { margin-bottom: 17px; }
+      [data-cms-experience] .cms-experience-point {
+        padding-left: 16px;
+        position: relative;
+      }
+      [data-cms-experience] .cms-experience-point::before {
+        content: "•";
+        position: absolute;
+        left: 2px;
+        color: #2289ee;
+        font-weight: 700;
+      }
+      [data-cms-experience] .cms-experience-label {
+        color: inherit;
+        font-weight: 700;
+        margin-right: 3px;
+      }
+      [data-cms-experience] .cms-experience-result {
+        border-top: 1px solid rgba(128, 140, 160, .18);
+        margin-top: 14px;
+        padding-top: 13px;
+      }
+      [data-cms-experience] .cms-experience-result::before { top: 13px; }
+      @media (max-width: 767px) {
+        [data-cms-experience] .cms-timeline-paragraph { line-height: 1.75; }
+      }
+    </style>
 </head>
 <body>
     <!-- Preloader -->
