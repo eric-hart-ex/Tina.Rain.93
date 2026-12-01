@@ -81,12 +81,38 @@
 
   function renderTimeline(container, items) {
     if (!container || !Array.isArray(items)) return;
+    var isExperience = container.hasAttribute("data-cms-experience");
     container.replaceChildren();
     items.forEach(function (item) {
       var article = element("article", "timeline__item");
       article.appendChild(element("h5", "title title--h5 timeline__title", item.title || ""));
       article.appendChild(element("span", "timeline__period", item.period || ""));
-      article.appendChild(element("p", "timeline__description", item.description || ""));
+
+      // CMS text fields preserve newlines. Render them as separate paragraphs
+      // rather than putting the entire resume into one whitespace-collapsed <p>.
+      var content = element("div", isExperience ? "cms-timeline-copy cms-experience-copy" : "cms-timeline-copy");
+      var parts = String(item.description || "").split(/\\n\\s*\\n|\\n/g).map(function (part) {
+        return part.trim();
+      }).filter(Boolean);
+
+      parts.forEach(function (part, index) {
+        var paragraph = element("p", "timeline__description cms-timeline-paragraph");
+        // All text is inserted as text nodes to avoid HTML injection.
+        var matched = isExperience && index > 0
+          ? part.match(/^([^：:]{2,22})[：:]\\s*(.+)$/)
+          : null;
+        if (matched) {
+          paragraph.classList.add("cms-experience-point");
+          paragraph.appendChild(element("strong", "cms-experience-label", matched[1] + "："));
+          paragraph.appendChild(document.createTextNode(matched[2]));
+          if (/^阶段(成果|收获|总结)$/.test(matched[1])) paragraph.classList.add("cms-experience-result");
+        } else {
+          if (isExperience && index === 0) paragraph.classList.add("cms-experience-intro");
+          paragraph.textContent = part;
+        }
+        content.appendChild(paragraph);
+      });
+      article.appendChild(content);
       container.appendChild(article);
     });
   }
